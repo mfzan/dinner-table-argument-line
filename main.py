@@ -11,6 +11,8 @@ LINE = "Anyone who puts ketchup on a steak should be seated at the kids' table."
 
 
 def main():
+    if not 1 <= len(LINE) <= 180:
+        raise SystemExit("entry line must be 1-180 characters")
     os.umask(0o022)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
